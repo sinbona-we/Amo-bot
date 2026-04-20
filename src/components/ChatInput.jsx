@@ -1,16 +1,11 @@
 import { SendHorizontal, Loader2 } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
 
-interface ChatInputProps {
-  onSend: (message: string) => void;
-  isLoading: boolean;
-}
-
-export default function ChatInput({ onSend, isLoading }: ChatInputProps) {
+export default function ChatInput({ onSend, isLoading }) {
   const [input, setInput] = useState('');
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const textareaRef = useRef(null);
 
-  const handleSubmit = (e?: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e?.preventDefault();
     if (input.trim() && !isLoading) {
       onSend(input.trim());
@@ -18,7 +13,7 @@ export default function ChatInput({ onSend, isLoading }: ChatInputProps) {
     }
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
+  const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       handleSubmit();

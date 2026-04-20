@@ -2,14 +2,14 @@ import { useState, useRef, useEffect } from 'react';
 import ChatHeader from './components/ChatHeader';
 import MessageBubble from './components/MessageBubble';
 import ChatInput from './components/ChatInput';
-import { chatWithAmoBot, Message } from './lib/gemini';
+import { chatWithAmoBot } from './lib/gemini';
 import { Bot, Terminal, LineChart, ShieldCheck, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 export default function App() {
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesEndRef = useRef(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -19,8 +19,8 @@ export default function App() {
     scrollToBottom();
   }, [messages, isLoading]);
 
-  const handleSendMessage = async (text: string) => {
-    const userMessage: Message = { role: 'user', parts: [{ text }] };
+  const handleSendMessage = async (text) => {
+    const userMessage = { role: 'user', parts: [{ text }] };
     setMessages((prev) => [...prev, userMessage]);
     setIsLoading(true);
 

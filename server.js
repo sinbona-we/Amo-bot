@@ -50,7 +50,7 @@ async function startServer() {
       });
 
       res.json({ text: response.text });
-    } catch (error: any) {
+    } catch (error) {
       console.error("Gemini Backend Error:", error);
       res.status(500).json({ error: error.message || "Failed to call Gemini API" });
     }

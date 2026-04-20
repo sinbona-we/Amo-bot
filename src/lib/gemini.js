@@ -1,9 +1,4 @@
-export interface Message {
-  role: 'user' | 'model';
-  parts: [{ text: string }];
-}
-
-export async function chatWithAmoBot(history: Message[], currentMessage: string) {
+export async function chatWithAmoBot(history, currentMessage) {
   try {
     const response = await fetch("/api/chat", {
       method: "POST",

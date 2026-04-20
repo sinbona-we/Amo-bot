@@ -3,12 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 
-interface MessageBubbleProps {
-  role: 'user' | 'model';
-  text: string;
-}
-
-export default function MessageBubble({ role, text }: MessageBubbleProps) {
+export default function MessageBubble({ role, text }) {
   const isBot = role === 'model';
   const [copied, setCopied] = useState(false);
 
